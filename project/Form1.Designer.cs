@@ -13,9 +13,9 @@
         /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
+            if (disposing)
             {
-                components.Dispose();
+                components?.Dispose();
             }
             base.Dispose(disposing);
         }
@@ -28,16 +28,23 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             button1 = new Button();
             textBox1 = new TextBox();
+            priorityLabel = new Label();
+            priorityComboBox = new ComboBox();
+            dueDateLabel = new Label();
+            dueDatePicker = new DateTimePicker();
             panel1 = new Panel();
             label1 = new Label();
             panel2 = new Panel();
+            historyButton = new Button();
             button3 = new Button();
             button4 = new Button();
             button5 = new Button();
             button2 = new Button();
             panel4 = new Panel();
+            dateTimer = new System.Windows.Forms.Timer(components);
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             SuspendLayout();
@@ -52,7 +59,7 @@
             button1.Location = new Point(699, 192);
             button1.Name = "button1";
             button1.Size = new Size(260, 80);
-            button1.TabIndex = 0;
+            button1.TabIndex = 3;
             button1.Text = "+ Create task";
             button1.UseVisualStyleBackColor = false;
             button1.Click += button1_Click;
@@ -66,9 +73,45 @@
             textBox1.Location = new Point(20, 192);
             textBox1.Multiline = true;
             textBox1.Name = "textBox1";
-            textBox1.Size = new Size(650, 80);
-            textBox1.TabIndex = 1;
+            textBox1.Size = new Size(402, 80);
+            textBox1.TabIndex = 0;
             textBox1.TextChanged += textBox1_TextChanged;
+            //
+            // priorityLabel
+            //
+            priorityLabel.AutoSize = true;
+            priorityLabel.Location = new Point(435, 198);
+            priorityLabel.Name = "priorityLabel";
+            priorityLabel.TabIndex = 1;
+            priorityLabel.Text = "Priority";
+            //
+            // priorityComboBox
+            //
+            priorityComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            priorityComboBox.Location = new Point(435, 225);
+            priorityComboBox.Name = "priorityComboBox";
+            priorityComboBox.Size = new Size(101, 28);
+            priorityComboBox.TabIndex = 1;
+            //
+            // dueDateLabel
+            //
+            dueDateLabel.AutoSize = true;
+            dueDateLabel.Location = new Point(550, 198);
+            dueDateLabel.Name = "dueDateLabel";
+            dueDateLabel.TabIndex = 2;
+            dueDateLabel.Text = "Due date";
+            //
+            // dueDatePicker
+            //
+            dueDatePicker.AccessibleName = "Optional due date";
+            dueDatePicker.CustomFormat = "MMM d, yyyy";
+            dueDatePicker.Format = DateTimePickerFormat.Custom;
+            dueDatePicker.Location = new Point(550, 225);
+            dueDatePicker.Name = "dueDatePicker";
+            dueDatePicker.ShowCheckBox = true;
+            dueDatePicker.Checked = false;
+            dueDatePicker.Size = new Size(135, 27);
+            dueDatePicker.TabIndex = 2;
             // 
             // panel1
             // 
@@ -93,6 +136,7 @@
             // 
             // panel2
             // 
+            panel2.Controls.Add(historyButton);
             panel2.Controls.Add(button3);
             panel2.Controls.Add(button4);
             panel2.Controls.Add(button5);
@@ -100,9 +144,20 @@
             panel2.Location = new Point(20, 287);
             panel2.Name = "panel2";
             panel2.Size = new Size(940, 100);
-            panel2.TabIndex = 3;
+            panel2.TabIndex = 4;
             panel2.Paint += panel2_Paint;
-            // 
+            //
+            // historyButton
+            //
+            historyButton.Cursor = Cursors.Hand;
+            historyButton.Location = new Point(757, 0);
+            historyButton.Name = "historyButton";
+            historyButton.Size = new Size(160, 28);
+            historyButton.TabIndex = 2;
+            historyButton.Text = "Completion History";
+            historyButton.UseVisualStyleBackColor = true;
+            historyButton.Click += historyButton_Click;
+            //
             // button3
             // 
             button3.Cursor = Cursors.Hand;
@@ -151,7 +206,7 @@
             button2.Location = new Point(666, 31);
             button2.Name = "button2";
             button2.Size = new Size(251, 37);
-            button2.TabIndex = 1;
+            button2.TabIndex = 7;
             button2.Text = "🖌️Clear Completed";
             button2.UseVisualStyleBackColor = true;
             button2.Click += button2_Click;
@@ -161,8 +216,13 @@
             panel4.Location = new Point(20, 409);
             panel4.Name = "panel4";
             panel4.Size = new Size(940, 521);
-            panel4.TabIndex = 4;
+            panel4.TabIndex = 5;
             panel4.Paint += panel4_Paint;
+            //
+            // dateTimer
+            //
+            dateTimer.Interval = 30000;
+            dateTimer.Tick += dateTimer_Tick;
             // 
             // Form1
             // 
@@ -173,6 +233,10 @@
             Controls.Add(panel4);
             Controls.Add(panel2);
             Controls.Add(panel1);
+            Controls.Add(dueDatePicker);
+            Controls.Add(dueDateLabel);
+            Controls.Add(priorityComboBox);
+            Controls.Add(priorityLabel);
             Controls.Add(textBox1);
             Controls.Add(button1);
             MaximumSize = new Size(1000, 1000);
@@ -190,13 +254,19 @@
 
         private Button button1;
         private TextBox textBox1;
+        private Label priorityLabel;
+        private ComboBox priorityComboBox;
+        private Label dueDateLabel;
+        private DateTimePicker dueDatePicker;
         private Panel panel1;
         private Label label1;
         private Panel panel2;
+        private Button historyButton;
         private Button button2;
         private Panel panel4;
         private Button button5;
         private Button button4;
         private Button button3;
+        private System.Windows.Forms.Timer dateTimer;
     }
 }
